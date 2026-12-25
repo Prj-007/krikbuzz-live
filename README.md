@@ -8,7 +8,7 @@ Built with MongoDB, Express, React and Node, with `ws` for WebSockets. Design no
 
 ## Run it
 
-Needs Node 20.12+ and MongoDB.
+Needs Node 20.19+ (22 recommended) and MongoDB.
 
 ```bash
 npm install
