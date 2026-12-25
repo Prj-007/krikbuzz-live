@@ -15,11 +15,16 @@ const ABUSE = [
 const LOOKALIKES = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i' };
 
 export function isObviousAbuse(text) {
+  // "f*ck": the star stands for a letter, so try each vowel as well as nothing
+  return (text.includes('*') ? ['', 'a', 'e', 'i', 'o', 'u'] : ['']).some((v) => matchesAbuse(text.replace(/\*+/g, v)));
+}
+
+function matchesAbuse(text) {
   const plain = text
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[013457@$!]/g, (c) => LOOKALIKES[c])
-    .replace(/[\u0300-\u036f*_'’]/g, '');
+    .replace(/[\u0300-\u036f_'’]/g, '');
   const spaced = plain.replace(/[^\p{L}]+/gu, ' ');
   // "f.u.c.k" and "f u c k": join runs of single letters
   const joined = spaced.replace(/\b(?:\p{L} ){2,}\p{L}\b/gu, (run) => run.replaceAll(' ', ''));

@@ -54,15 +54,18 @@ button:disabled { cursor: default; }
 .error { color: var(--leather); min-height: 1.5rem; }
 @media (prefers-color-scheme: dark) { .error { color: #ff9d92; } }
 
-.topbar { display: flex; justify-content: space-between; align-items: center; padding: 0 1rem; background: var(--board); color: var(--board-text); }
+.topbar { padding: 0 1rem; background: var(--board); color: var(--board-text); }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1160px; margin: 0 auto; }
+.topbar .link { margin-right: -0.5rem; }
 .brand { font-size: 1.125rem; }
 .account { display: flex; align-items: center; min-width: 0; }
 .account-name { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--board-dim); }
 
 /* Scoreboard */
-.scoreboard { position: sticky; top: 0; z-index: 2; padding: 0.25rem 1rem 0.9rem; background: var(--board); color: var(--board-text); }
+.scoreboard { position: sticky; top: 0; z-index: 2; padding: 0.25rem 1rem 0.5rem; background: var(--board); color: var(--board-text); }
 .scoreboard-inner { max-width: 1160px; margin: 0 auto; }
-.scoreboard small { color: var(--board-dim); }
+.at-crease { padding: 0 1rem 0.9rem; background: var(--board); color: var(--board-text); }
+.at-crease small { color: var(--board-dim); }
 .fixture { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; color: var(--board-dim); font-size: 0.9375rem; }
 .badge { flex: none; padding: 0.05rem 0.5rem; border: 1px solid var(--gold); border-radius: 4px; color: var(--gold); font-size: 0.8125rem; font-weight: 600; }
 .badge.live { border-color: var(--leather); background: var(--leather); color: #fff; }
@@ -73,7 +76,7 @@ button:disabled { cursor: default; }
 .score-facts dt { font-size: 0.8125rem; color: var(--board-dim); }
 .score-facts dd { font: 600 1.375rem/1.1 'Barlow Condensed', sans-serif; }
 .situation { font-weight: 600; min-height: 1.5rem; }
-.crease { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--board-line); display: grid; gap: 0.5rem; }
+.crease { padding-top: 0.5rem; border-top: 1px solid var(--board-line); display: grid; gap: 0.5rem; }
 .crease li { display: flex; justify-content: space-between; font-size: 0.9375rem; }
 .crease .bowler { color: var(--board-dim); }
 .this-over { display: flex; align-items: center; gap: 0.6rem; min-height: 28px; font-size: 0.875rem; color: var(--board-dim); white-space: nowrap; }
@@ -152,11 +155,11 @@ dialog label input { font-weight: 400; }
 @keyframes pulse { to { opacity: 0.45; } }
 
 @media (min-width: 640px) {
-  .crease { grid-template-columns: 1fr auto; align-items: center; gap: 2rem; }
+  .crease { grid-template-columns: minmax(0, 24rem) auto; justify-content: space-between; align-items: center; gap: 2rem; }
 }
 @media (min-width: 960px) {
   .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-top: 1rem; }
-  .tabbed { position: sticky; top: 15rem; align-self: start; max-height: calc(100vh - 16rem); overflow-y: auto; }
+  .tabbed { position: sticky; top: 9.5rem; align-self: start; max-height: calc(100vh - 10rem); overflow-y: auto; }
   .tabs { margin: 0 0 1rem; }
 }
 @media (max-height: 620px) { .scoreboard { position: static; } }

@@ -61,7 +61,9 @@ export function App() {
       <main className="full-page">
         <h1>The match did not load</h1>
         <p>We keep trying in the background. Check your connection, or try now.</p>
-        <button className="primary" onClick={match.retry}>Try again</button>
+        <button className="primary" onClick={match.retry}>
+          Try again
+        </button>
       </main>
     );
   }
@@ -81,17 +83,27 @@ export function App() {
 
   return (
     <>
-      <a className="skip-link" href="#panel">Skip to match details</a>
+      <a className="skip-link" href="#panel">
+        Skip to match details
+      </a>
       <header className="topbar">
-        <span className="brand">Krikbuzz <b>Live</b></span>
-        {session ? (
-          <span className="account">
-            <span className="account-name">{session.user.name}</span>
-            <button className="link" onClick={() => changeSession(null)}>Log out</button>
+        <div className="topbar-inner">
+          <span className="brand">
+            Krikbuzz <b>Live</b>
           </span>
-        ) : (
-          <button className="link" onClick={() => setAuthOpen(true)}>Log in</button>
-        )}
+          {session ? (
+            <span className="account">
+              <span className="account-name">{session.user.name}</span>
+              <button className="link" onClick={() => changeSession(null)}>
+                Log out
+              </button>
+            </span>
+          ) : (
+            <button className="link" onClick={() => setAuthOpen(true)}>
+              Log in
+            </button>
+          )}
+        </div>
       </header>
       <Scoreboard match={match} />
       <main className="layout">
@@ -150,15 +162,23 @@ function Announcer({ ball }) {
     else if (ball.wicket) setText(`Wicket. ${ball.striker} out. ${total}.`);
     else if (ball.overEnd) setText(`End of over ${ball.over}. ${total}.`);
   }, [ball]);
-  return <div className="visually-hidden" aria-live="polite">{text}</div>;
+  return (
+    <div className="visually-hidden" aria-live="polite">
+      {text}
+    </div>
+  );
 }
 
 function Loading() {
   return (
     <main className="loading" aria-busy="true">
-      <p className="visually-hidden" role="status">Loading the match</p>
+      <p className="visually-hidden" role="status">
+        Loading the match
+      </p>
       <div className="skeleton tall" />
-      {[1, 2, 3, 4, 5].map((n) => <div key={n} className="skeleton" />)}
+      {[1, 2, 3, 4, 5].map((n) => (
+        <div key={n} className="skeleton" />
+      ))}
     </main>
   );
 }

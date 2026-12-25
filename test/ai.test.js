@@ -11,8 +11,8 @@ import { playMatch } from './support/play.js';
 const { state, balls } = playMatch(3);
 
 test('the local filter catches disguised abuse and leaves cricket talk alone', () => {
-  for (const bad of ['fuck off', 'f u c k', 'FUCKKK', 'b1tch', 'ch*utiya', 'kill yourself', 'madarchod']) assert.ok(isObviousAbuse(bad), bad);
-  for (const ok of ['he killed it', 'what an assist', 'Scunthorpe united', 'pass the ball', 'i a m happy', 'shot!!', '6 6 6']) assert.ok(!isObviousAbuse(ok), ok);
+  for (const bad of ['fuck off', 'f u c k', 'FUCKKK', 'b1tch', 'ch*utiya', 'you ch*tiya', 'f**k off', 'kill yourself', 'madarchod']) assert.ok(isObviousAbuse(bad), bad);
+  for (const ok of ['he killed it', 'what an assist', 'Scunthorpe united', 'pass the ball', 'i a m happy', 'shot!!', '6 6 6', '*claps*']) assert.ok(!isObviousAbuse(ok), ok);
 });
 
 test('commentary that says something the ball did not is rejected', () => {

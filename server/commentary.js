@@ -98,6 +98,7 @@ export function createCommentary({ store, bus, llm }) {
   async function onBall(ball) {
     const known = await fromPhrasebook(ball, LINES_PER_SITUATION);
     if (known) return publish(ball, known, 'ai');
+    if (!llm.enabled) return publish(ball, templateLine(ball), 'template');
     queue.push(ball);
     if (queue.length >= BATCH) return flush();
     timer ??= setTimeout(() => flush().catch((e) => console.error('commentary:', e.message)), MAX_WAIT_MS);

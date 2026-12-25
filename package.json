@@ -11,7 +11,7 @@
     "dev:client": "vite client",
     "build": "vite build client",
     "start": "node server/index.js",
-    "test": "node --test test/ai.test.js test/contract.test.js test/realtime.test.js test/simulation.test.js test/unit.test.js",
+    "test": "node --test test/ai.test.js test/contract.test.js test/realtime.test.js test/scale.test.js test/simulation.test.js test/unit.test.js",
     "loadtest": "node scripts/loadtest.js"
   },
   "dependencies": {
