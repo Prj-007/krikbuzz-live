@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { applyBall } from '../shared/cricket.js';
-import { playMatch } from './helpers.js';
+import { playMatch } from './support/play.js';
 
 test('300 simulated matches obey the laws and add up', () => {
   for (let seed = 1; seed <= 300; seed++) {

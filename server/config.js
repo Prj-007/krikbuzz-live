@@ -24,6 +24,7 @@ export const config = {
       url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
       key: env.GEMINI_API_KEY,
       model: env.GEMINI_MODEL ?? 'gemini-flash-lite-latest',
+      extra: { reasoning_effort: 'low' },
     },
     {
       name: 'groq',

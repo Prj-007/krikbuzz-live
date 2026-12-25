@@ -1,4 +1,4 @@
-import { bowl } from '../server/simulator.js';
+import { bowl } from '../../server/simulator.js';
 
 // Small seeded generator so a failing match can be replayed
 function seeded(seed) {
