@@ -23,7 +23,7 @@ const CLIENT = fileURLToPath(new URL('../client/dist', import.meta.url));
 
 export async function createApp(config, { fetch, redisClient } = {}) {
   const store = await connect(config.mongoUri);
-  const bus = createBus(config.redisUrl, { createClient: redisClient });
+  const bus = createBus(config.redisUrl, { channel: `krikbuzz:${store.db.databaseName}`, createClient: redisClient });
   await bus.ready;
   const llm = createLlm({ providers: config.llmProviders, backgroundPerDay: config.llmBackgroundPerDay, fetch });
   const auth = await createAuth({ store, config });

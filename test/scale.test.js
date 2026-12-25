@@ -5,12 +5,21 @@ import { EventEmitter } from 'node:events';
 import { test } from 'node:test';
 import WebSocket from 'ws';
 import { createApp } from '../server/app.js';
+import { createBus } from '../server/bus.js';
 
-const channel = new EventEmitter();
+const channels = new EventEmitter();
 class FakeRedis extends EventEmitter {
-  async publish(_channel, text) { channel.emit('message', text); }
-  async subscribe(name) { channel.on('message', (this.listener = (text) => this.emit('message', name, text))); }
-  disconnect() { if (this.listener) channel.off('message', this.listener); }
+  async publish(channel, text) {
+    channels.emit(channel, text);
+  }
+  async subscribe(channel) {
+    const listener = (text) => this.emit('message', channel, text);
+    channels.on(channel, listener);
+    this.unsubscribe = () => channels.off(channel, listener);
+  }
+  disconnect() {
+    this.unsubscribe?.();
+  }
 }
 
 const config = {
@@ -58,4 +67,19 @@ test('fans on both instances see every ball, and the match survives losing one',
     await db.dropDatabase();
     await apps[1].stop();
   }
+});
+
+test('two deployments sharing one Redis do not receive each other\'s messages', async () => {
+  const [a, b] = ['one', 'two'].map((name) =>
+    createBus(config.redisUrl, { channel: `test:${process.pid}:${name}`, createClient: options.redisClient }),
+  );
+  const received = { a: [], b: [] };
+  a.onMessage((m) => received.a.push(m.n));
+  b.onMessage((m) => received.b.push(m.n));
+  await Promise.all([a.ready, b.ready]);
+  await a.publish({ n: 1 });
+  await b.publish({ n: 2 });
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  await Promise.all([a.close(), b.close()]);
+  assert.deepEqual(received, { a: [1], b: [2] });
 });
