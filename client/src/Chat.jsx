@@ -48,12 +48,12 @@ export function Chat({ matchId, match, session, onNeedLogin }) {
           <p className="empty">Quiet in the stands. Say the first word.</p>
         )}
       </div>
+      <p className="error" role="alert">{error}</p>
       <form className="composer" onSubmit={send}>
         <label className="visually-hidden" htmlFor="chat-text">Message</label>
         <input id="chat-text" value={text} maxLength={280} autoComplete="off" placeholder={session ? 'Message other fans' : 'Log in to chat'} onChange={(e) => setText(e.target.value)} />
         <button className="primary" disabled={sending}>{session ? 'Send' : 'Log in'}</button>
       </form>
-      <p className="error" role="alert">{error}</p>
     </div>
   );
 }

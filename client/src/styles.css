@@ -130,6 +130,7 @@ tbody th small { display: block; }
 .my-predictions li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
 
 /* Chat and Ask */
+.chat .composer { margin-top: 0; }
 .composer { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
 input { min-height: 44px; min-width: 0; padding: 0 0.75rem; border: 1px solid var(--dim); border-radius: 6px; background: var(--surface); }
 .composer input { flex: 1; }

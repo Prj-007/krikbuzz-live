@@ -109,7 +109,7 @@ Hinglish that handles spacing, symbols and repeated letters, then the AI. If the
 
 ## What breaks first at 100,000 fans
 
-1. **Sending.** One ball is about 700 bytes, so each ball means 70 MB out within a second from one
+1. **Sending.** One ball is about 550 bytes, so each ball means 55 MB out within a second from one
    process. This fails first. Fix: many hub instances behind a load balancer with Redis, which the code
    supports, and smaller messages.
 2. **Everyone reconnecting together.** 100,000 replay queries would hit MongoDB at once. The client
